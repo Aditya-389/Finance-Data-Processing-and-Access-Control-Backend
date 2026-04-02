@@ -1,0 +1,30 @@
+{
+  "name": "finance-data-processing-and-access-control-backend",
+  "version": "1.0.0",
+  "description": "Finance backend assignment with role-based access control",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "finance",
+    "backend",
+    "express",
+    "typescript"
+  ],
+  "author": "Aditya Chouhan",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.4.0",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.5.0",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.2"
+  }
+}
