@@ -18,12 +18,22 @@ export interface JwtPayload {
 
 export interface AuthRequest extends Request {
   user?: AuthUser;
+  validated?: {
+    body?: unknown;
+    query?: unknown;
+    params?: unknown;
+  };
 }
 
 declare global {
   namespace Express {
     interface Request {
       user?: AuthUser;
+      validated?: {
+        body?: unknown;
+        query?: unknown;
+        params?: unknown;
+      };
     }
   }
 }
