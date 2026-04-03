@@ -39,17 +39,12 @@ export const validateRequest = (schemas: RequestSchemas): RequestHandler => {
       return;
     }
 
-    if (bodyResult?.success) {
-      req.body = bodyResult.data;
-    }
-
-    if (queryResult?.success) {
-      (req as unknown as { query: unknown }).query = queryResult.data;
-    }
-
-    if (paramsResult?.success) {
-      (req as unknown as { params: unknown }).params = paramsResult.data;
-    }
+    req.validated = {
+      ...(req.validated ?? {}),
+      ...(bodyResult?.success ? { body: bodyResult.data } : {}),
+      ...(queryResult?.success ? { query: queryResult.data } : {}),
+      ...(paramsResult?.success ? { params: paramsResult.data } : {}),
+    };
 
     next();
   };

@@ -15,7 +15,7 @@ const attachAuthCookie = (res: Parameters<RequestHandler>[1], token: string) => 
 };
 
 export const register: RequestHandler = catchAsync(async (req, res) => {
-  const payload = req.body as AuthRegisterInput;
+  const payload = (req.validated?.body ?? req.body) as AuthRegisterInput;
   const result = await authService.register(payload);
 
   attachAuthCookie(res, result.token);
@@ -24,7 +24,7 @@ export const register: RequestHandler = catchAsync(async (req, res) => {
 });
 
 export const login: RequestHandler = catchAsync(async (req, res) => {
-  const payload = req.body as AuthLoginInput;
+  const payload = (req.validated?.body ?? req.body) as AuthLoginInput;
   const result = await authService.login(payload);
 
   attachAuthCookie(res, result.token);
