@@ -26,10 +26,14 @@ const parseNodeEnv = (value: string | undefined): NodeEnv => {
   return "development";
 };
 
+const nodeEnv = parseNodeEnv(process.env.NODE_ENV);
+
 export const config = {
   port: parsePort(process.env.PORT),
-  nodeEnv: parseNodeEnv(process.env.NODE_ENV),
+  nodeEnv,
   databaseUrl: process.env.DATABASE_URL ?? "",
   directUrl: process.env.DIRECT_URL ?? "",
   jwtSecret: process.env.JWT_SECRET ?? "dev_jwt_secret_change_me",
+  authCookieName: process.env.AUTH_COOKIE_NAME ?? "access_token",
+  isProduction: nodeEnv === "production",
 } as const;
