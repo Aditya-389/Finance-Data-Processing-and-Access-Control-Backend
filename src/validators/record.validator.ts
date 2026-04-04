@@ -53,6 +53,7 @@ export const listRecordsQuerySchema = paginationSchema
     category: z.string().trim().min(1).max(60).optional(),
     startDate: z.coerce.date().optional(),
     endDate: z.coerce.date().optional(),
+    includeDeleted: z.coerce.boolean().default(false),
     sortBy: sortBySchema.default("date"),
     sortOrder: sortOrderSchema.default("desc"),
   })

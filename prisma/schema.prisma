@@ -8,6 +8,36 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
+model User {
+  id        String            @id @default(cuid())
+  name      String
+  email     String            @unique
+  password  String
+  role      Role              @default(VIEWER)
+  status    UserStatus        @default(ACTIVE)
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+  records   FinancialRecord[]
+}
+
+model FinancialRecord {
+  id        String     @id @default(cuid())
+  userId    String?
+  amount    Decimal    @db.Decimal(14, 2)
+  type      RecordType
+  category  String
+  date      DateTime
+  notes     String?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  deletedAt DateTime?
+  user      User?      @relation(fields: [userId], references: [id])
+
+  @@index([type, date])
+  @@index([category])
+  @@index([deletedAt])
+}
+
 enum Role {
   VIEWER
   ANALYST
@@ -22,34 +52,4 @@ enum UserStatus {
 enum RecordType {
   INCOME
   EXPENSE
-}
-
-model User {
-  id        String            @id @default(cuid())
-  name      String
-  email     String            @unique
-  password  String
-  role      Role              @default(VIEWER)
-  status    UserStatus        @default(ACTIVE)
-  records   FinancialRecord[]
-  createdAt DateTime          @default(now())
-  updatedAt DateTime          @updatedAt
-}
-
-model FinancialRecord {
-  id        String      @id @default(cuid())
-  userId    String?
-  user      User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
-  amount    Decimal     @db.Decimal(14, 2)
-  type      RecordType
-  category  String
-  date      DateTime
-  notes     String?
-  createdAt DateTime    @default(now())
-  updatedAt DateTime    @updatedAt
-  deletedAt DateTime?
-
-  @@index([type, date])
-  @@index([category])
-  @@index([deletedAt])
 }
