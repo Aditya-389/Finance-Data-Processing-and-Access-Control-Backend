@@ -157,12 +157,6 @@ Error:
 
 ## Sample Seed Credentials
 After running `npm run db:seed`:
-- Admin:
-  - email: `admin@finance.local`
-  - password: `Admin@12345`
-- Analyst:
-  - email: `analyst@finance.local`
-  - password: `Analyst@12345`
 - Viewer:
   - email: `viewer@finance.local`
   - password: `Viewer@12345`
@@ -173,7 +167,6 @@ After running `npm run db:seed`:
 - Soft delete is implemented using `deletedAt`; default list APIs exclude deleted rows.
 - `includeDeleted=true` is controlled and admin-only.
 - Trends use DB-side date bucketing with Postgres `DATE_TRUNC`.
-- This is assignment-focused, not production-hardened (no refresh token rotation, no audit logs, no rate limiting).
 
 ## Notes for Evaluation
 - Business logic lives in services.
